@@ -1,0 +1,9 @@
+{
+  "name": "sonora-spotify",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SONORA Spotify link metadata interface powered by Netlify Functions",
+  "scripts": {
+    "dev": "netlify dev"
+  }
+}

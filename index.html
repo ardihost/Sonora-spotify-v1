@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0a">
+  <meta name="description" content="SONORA — Spotify link studio. Temukan detail lagu, album, dan playlist dari tautan Spotify.">
+  <title>SONORA — Spotify Link Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{color-scheme:dark;--bg:#090b0a;--panel:#111512;--panel-2:#171d19;--line:#27312a;--text:#f2f5f1;--muted:#929d94;--green:#b8f36b;--green-2:#8ed447;--danger:#ff8c83}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(132,194,83,.11),transparent 32%),radial-gradient(ellipse at 100% 80%,rgba(66,103,72,.12),transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.shell{width:min(1100px,calc(100% - 40px));margin:auto}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#10150d;font-size:20px;font-weight:700}.brand-name{font:700 18px 'Space Grotesk',sans-serif;letter-spacing:1.5px}.brand-name span{color:var(--green)}.top-note{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    main{padding:76px 0 90px}.hero{max-width:760px;margin:0 auto;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #34432f;background:rgba(184,243,107,.06);border-radius:99px;padding:8px 12px;color:#c8e8a8;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}.eyebrow:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font:600 clamp(42px,7vw,76px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-3.5px;margin:24px 0 16px}.headline-accent{color:var(--green)}.intro{max-width:520px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.8}
+    .search-panel{max-width:720px;margin:42px auto 0;padding:9px;border:1px solid #303a32;border-radius:18px;background:rgba(17,21,18,.88);box-shadow:0 24px 90px rgba(0,0,0,.28);display:flex;gap:8px}.input-box{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0 16px}.link-icon{color:var(--green);font-size:19px}.search-panel input{width:100%;min-width:0;height:54px;border:0;outline:0;background:transparent;color:var(--text);font-size:14px}.search-panel input::placeholder{color:#68736a}.search-btn{border:0;border-radius:12px;background:var(--green);color:#11170d;font-weight:700;padding:0 23px;min-height:54px;transition:background .2s,transform .2s}.search-btn:hover{background:#c9ff87;transform:translateY(-1px)}.search-btn:disabled{opacity:.65;cursor:wait;transform:none}
+    .hint{margin:13px auto 0;color:#758078;font-size:12px}.status{min-height:24px;margin:19px auto 0;color:var(--muted);font-size:13px}.status.error{color:var(--danger)}.status.success{color:var(--green)}
+    .result-wrap{max-width:850px;margin:34px auto 0;display:none}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.result-kicker{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}.result-count{font-size:12px;color:var(--muted)}.track-card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(24,31,25,.96),rgba(15,19,16,.96));padding:20px;display:flex;align-items:center;gap:18px}.cover{width:104px;height:104px;flex:0 0 104px;border-radius:12px;overflow:hidden;background:#202a20;display:grid;place-items:center;color:var(--green);font-size:34px}.cover img{width:100%;height:100%;object-fit:cover}.track-meta{min-width:0;flex:1}.type-label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);font-weight:700}.track-meta h2{font:600 23px/1.25 'Space Grotesk',sans-serif;margin:8px 0 5px;overflow-wrap:anywhere}.track-meta p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.download-btn{border:1px solid #4b6338;background:rgba(184,243,107,.1);color:var(--green);padding:12px 16px;border-radius:11px;font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}.download-btn:hover{background:rgba(184,243,107,.18)}.track-card .download-btn{align-self:center}
+    .track-list{margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(17,21,18,.8)}.track-row{display:flex;align-items:center;gap:13px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.055)}.track-row:last-child{border-bottom:0}.track-number{width:22px;color:#748077;font-size:12px;text-align:center}.track-row-info{min-width:0;flex:1}.track-row-info strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-row-info span{display:block;margin-top:4px;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-row .download-btn{padding:9px 12px}.empty-download{color:#6e796f;font-size:11px}
+    .disclaimer{max-width:700px;margin:38px auto 0;padding:15px 17px;border:1px solid rgba(255,255,255,.07);border-radius:12px;color:#7f8a81;font-size:11px;line-height:1.7;text-align:left}.disclaimer strong{color:#b5c0b7;font-weight:600}.footer{border-top:1px solid rgba(255,255,255,.07);padding:23px 0;display:flex;justify-content:space-between;gap:15px;color:#667168;font-size:11px}.footer b{color:#a4afa5;font-weight:600;letter-spacing:1px}
+    @media(max-width:620px){.shell{width:min(100% - 30px,1100px)}.topbar{height:70px}.top-note{font-size:10px}.brand-name{font-size:16px}main{padding:60px 0 65px}h1{letter-spacing:-2.2px;margin-top:21px}.intro{font-size:13px}.search-panel{margin-top:30px;display:block;padding:8px}.input-box{padding:0 10px}.search-panel input{height:50px;font-size:13px}.search-btn{width:100%;min-height:48px}.hint{line-height:1.6}.track-card{padding:14px;gap:13px;flex-wrap:wrap}.cover{width:78px;height:78px;flex-basis:78px}.track-meta h2{font-size:18px}.track-card .download-btn{width:100%}.track-row{gap:9px;padding:12px 10px}.track-row .download-btn{padding:8px 9px;font-size:10px}.footer{flex-direction:column;align-items:center}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Navigasi utama">
+      <a class="brand" href="/" aria-label="SONORA home"><span class="brand-mark">≋</span><span class="brand-name">SONO<span>RA</span></span></a>
+      <span class="top-note">Spotify link studio</span>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">A cleaner way to find music</span>
+        <h1>Music, without<br><span class="headline-accent">the extra steps.</span></h1>
+        <p class="intro">Tempel tautan Spotify untuk melihat detail track, album, atau playlist dalam satu tempat.</p>
+
+        <form class="search-panel" id="search-form">
+          <div class="input-box"><span class="link-icon" aria-hidden="true">↗</span><input id="spotify-url" type="url" placeholder="Paste link Spotify di sini..." autocomplete="url" required></div>
+          <button class="search-btn" id="search-button" type="submit">Cari musik <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="hint">Mendukung link track, album, dan playlist Spotify.</p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="result-wrap" id="result-wrap" aria-label="Hasil pencarian">
+        <div class="result-head"><span class="result-kicker">Your result</span><span class="result-count" id="result-count"></span></div>
+        <article class="track-card" id="main-result"></article>
+        <div class="track-list" id="track-list"></div>
+      </section>
+
+      <aside class="disclaimer"><strong>Catatan penggunaan:</strong> SONORA menampilkan metadata melalui layanan pihak ketiga. Ketersediaan hasil bergantung pada layanan tersebut. Gunakan tautan atau file hanya untuk konten yang memang berhak kamu akses dan unduh.</aside>
+    </main>
+
+    <footer class="footer"><span>© <span id="year"></span> <b>SONORA</b></span><span>Built for music discovery.</span></footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('search-form');
+    const input = document.getElementById('spotify-url');
+    const button = document.getElementById('search-button');
+    const statusEl = document.getElementById('status');
+    const resultWrap = document.getElementById('result-wrap');
+    const mainResult = document.getElementById('main-result');
+    const trackList = document.getElementById('track-list');
+    const resultCount = document.getElementById('result-count');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function setStatus(message, type = '') {
+      statusEl.textContent = message;
+      statusEl.className = `status ${type}`.trim();
+    }
+
+    function safeDownloadUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' ? url.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function makeCover(url, alt) {
+      const cover = document.createElement('div');
+      cover.className = 'cover';
+      if (url && safeDownloadUrl(url)) {
+        const image = document.createElement('img');
+        image.src = url;
+        image.alt = alt || 'Artwork';
+        image.loading = 'lazy';
+        image.onerror = () => { cover.textContent = '♫'; };
+        cover.appendChild(image);
+      } else {
+        cover.textContent = '♫';
+      }
+      return cover;
+    }
+
+    function makeDownload(url, label = 'Download') {
+      const safeUrl = safeDownloadUrl(url);
+      if (!safeUrl) {
+        const text = document.createElement('span');
+        text.className = 'empty-download';
+        text.textContent = 'Link tidak tersedia';
+        return text;
+      }
+      const link = document.createElement('a');
+      link.className = 'download-btn';
+      link.href = safeUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `↓ ${label}`;
+      return link;
+    }
+
+    function renderTrack(data) {
+      resultWrap.style.display = 'block';
+      resultCount.textContent = '1 track';
+      mainResult.replaceChildren();
+      trackList.replaceChildren();
+      mainResult.appendChild(makeCover(data.thumbnail, data.title));
+
+      const meta = document.createElement('div');
+      meta.className = 'track-meta';
+      const label = document.createElement('span');
+      label.className = 'type-label';
+      label.textContent = 'Spotify track';
+      const title = document.createElement('h2');
+      title.textContent = data.title || 'Untitled';
+      const artist = document.createElement('p');
+      artist.textContent = [data.artist, data.album].filter(Boolean).join(' · ') || 'Artis tidak diketahui';
+      meta.append(label, title, artist);
+      mainResult.append(meta, makeDownload(data.download));
+    }
+
+    function renderCollection(data) {
+      const tracks = Array.isArray(data.tracks) ? data.tracks : [];
+      resultWrap.style.display = 'block';
+      resultCount.textContent = `${tracks.length} track${tracks.length === 1 ? '' : 's'}`;
+      mainResult.replaceChildren();
+      trackList.replaceChildren();
+      mainResult.appendChild(makeCover(data.thumbnail, data.title));
+      const meta = document.createElement('div');
+      meta.className = 'track-meta';
+      const label = document.createElement('span');
+      label.className = 'type-label';
+      label.textContent = `Spotify ${data.type || 'collection'}`;
+      const title = document.createElement('h2');
+      title.textContent = data.title || 'Untitled collection';
+      const artist = document.createElement('p');
+      artist.textContent = [data.artist, `${tracks.length} lagu`].filter(Boolean).join(' · ');
+      meta.append(label, title, artist);
+      mainResult.append(meta);
+
+      tracks.forEach((track, index) => {
+        const row = document.createElement('div');
+        row.className = 'track-row';
+        const number = document.createElement('span');
+        number.className = 'track-number';
+        number.textContent = String(index + 1).padStart(2, '0');
+        const info = document.createElement('div');
+        info.className = 'track-row-info';
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = track.title || 'Unknown title';
+        const artistEl = document.createElement('span');
+        artistEl.textContent = track.artist || 'Unknown artist';
+        info.append(titleEl, artistEl);
+        row.append(number, info, makeDownload(track.download, 'Get'));
+        trackList.appendChild(row);
+      });
+      if (!tracks.length) {
+        const empty = document.createElement('div');
+        empty.className = 'track-row';
+        empty.textContent = 'Detail track tidak tersedia dari penyedia API.';
+        trackList.appendChild(empty);
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const url = input.value.trim();
+      if (!url) return setStatus('Tempel link Spotify terlebih dahulu.', 'error');
+
+      button.disabled = true;
+      button.textContent = 'Memuat...';
+      resultWrap.style.display = 'none';
+      setStatus('Mengambil detail dari layanan musik...');
+
+      try {
+        const response = await fetch('/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.message || `Request gagal (${response.status}).`);
+        if (data.type === 'track') renderTrack(data);
+        else if (data.type === 'playlist' || data.type === 'album') renderCollection(data);
+        else throw new Error('Format hasil dari API tidak dikenali.');
+        setStatus('Data berhasil ditemukan.', 'success');
+      } catch (error) {
+        setStatus(error.message || 'Terjadi kesalahan. Coba lagi.', 'error');
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Cari musik <span aria-hidden="true">→</span>';
+      }
+    });
+  </script>
+</body>
+</html>
